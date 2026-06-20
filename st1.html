@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vowel or Consonant Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            text-align: center;
+            margin-top: 120px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            margin-top: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Vowel or Consonant Checker</h2>
+
+    <input type="text" id="char" maxlength="1" placeholder="Enter a letter">
+    <br>
+    <button onclick="checkLetter()">Check</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function checkLetter() {
+    let ch = document.getElementById("char").value.toLowerCase();
+
+    if (ch === '') {
+        document.getElementById("result").innerText = "Please enter a letter";
+    }
+    else if (ch >= 'a' && ch <= 'z') {
+        if (ch === 'a' || ch === 'e' || ch === 'i' || ch === 'o' || ch === 'u') {
+            document.getElementById("result").innerText = "It is a Vowel";
+        } else {
+            document.getElementById("result").innerText = "It is a Consonant";
+        }
+    }
+    else {
+        document.getElementById("result").innerText = "Invalid input";
+    }
+}
+</script>
+
+</body>
+</html>
